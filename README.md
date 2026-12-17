@@ -138,9 +138,9 @@ Adjust the font, line spacing, theme, background and export scale. Code mode inc
 
 ## Update SnapMark
 
-SnapMark checks for updates daily by default. To check manually, open **Settings → Updates → Check for updates**. Choose **View changes** to see what's new or browse all [release notes on GitHub](https://github.com/ipcarlos/SnapMark/releases).
+SnapMark checks for updates when it starts and every 6 hours by default. With that option on, it also checks when you open **Settings**. To check at any time, use **Settings → Updates → Check for updates**. Choose **View changes** to see what's new or browse all [release notes on GitHub](https://github.com/ipcarlos/SnapMark/releases).
 
-Choose **Download**, save your work and close open captures, pinned images and the text editor. Then select **Install and restart**. The updater verifies the release signature and installer before running setup. If your version has no **Updates** panel, run the [latest installer](https://github.com/ipcarlos/SnapMark/releases/latest).
+Choose **Download and install**, or **Update** in the toolbar of the home screen. SnapMark downloads the update, closes, installs it and opens again. If you have unsaved work, open captures, pinned images or the text editor, it waits: close them and select **Install and restart**. The updater verifies the release signature and installer before running setup. If your version has no **Updates** panel, run the [latest installer](https://github.com/ipcarlos/SnapMark/releases/latest).
 
 ## Privacy and local storage
 

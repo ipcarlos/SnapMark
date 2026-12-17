@@ -22,6 +22,13 @@
             <DockPanel LastChildFill="False">
                 <!-- Right group first so it keeps its room when the window is narrow -->
                 <StackPanel x:Name="ActionsPanel" DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="UpdateButton" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Padding="12,7" Visibility="Collapsed" Click="Update_Click"
+                            AutomationProperties.Name="{Binding Update, Source={x:Static lang:Languages.Tr}, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:GlyphIcon Width="16" Height="16" Data="M12,3 L12,16 M6,10 L12,16 L18,10 M4,20 L20,20" />
+                            <TextBlock Text="{Binding Update, Source={x:Static lang:Languages.Tr}, Mode=OneWay}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="UndoButton" Style="{StaticResource IconButton}" ToolTip="{Binding UndoCtrlZ, Source={x:Static lang:Languages.Tr}, Mode=OneWay}" Click="Undo_Click">
                         <ui:GlyphIcon Data="M8.5,5 L4,9.5 L8.5,14 M4,9.5 L14.5,9.5 A5,5 0 0 1 14.5,19.5 L10,19.5" />
                     </Button>

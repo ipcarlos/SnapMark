@@ -3,7 +3,7 @@
     .\build.ps1                 -> publish\SnapMark.exe (self-contained, single file) + installer if Inno Setup is installed
     .\build.ps1 -SelfContained  -> bundles the .NET runtime (bigger, no runtime needed on the target PC)
 #>
-param([switch]$SelfContained = $true, [string]$Version = "1.4.0", [switch]$SignUpdate, [string]$InnoCompiler)
+param([switch]$SelfContained = $true, [string]$Version = "1.4.1", [switch]$SignUpdate, [string]$InnoCompiler)
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue).Source

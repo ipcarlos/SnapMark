@@ -57,7 +57,7 @@ public sealed class Translations : INotifyPropertyChanged
     public string ViewChanges => Spanish ? "Ver cambios" : "View changes";
     public string WhatsNew => Spanish ? "Novedades" : "What's new";
     public string CheckUpdates => Spanish ? "Buscar actualizaciones" : "Check for updates";
-    public string AutoUpdates => Spanish ? "Buscar actualizaciones cada día" : "Check for updates daily";
+    public string AutoUpdates => Spanish ? "Buscar actualizaciones automáticamente" : "Check for updates automatically";
     public string UpdateAvailable => Spanish ? "Versión disponible" : "Version available";
     public string UpdateNotice => Spanish ? "Hay una nueva versión. Haz clic para ver las novedades." : "An update is available. Click to see what's new.";
     public string Checking => Spanish ? "Buscando actualizaciones…" : "Checking for updates…";
@@ -67,10 +67,13 @@ public sealed class Translations : INotifyPropertyChanged
     public string Current => Spanish ? "Estás al día" : "You're up to date";
     public string Skipped => Spanish ? "Versión omitida" : "Skipped version";
     public string Skip => Spanish ? "Omitir esta versión" : "Skip this version";
-    public string Download => Spanish ? "Descargar" : "Download";
+    public string Update => Spanish ? "Actualizar" : "Update";
+    public string DownloadInstall => Spanish ? "Descargar e instalar" : "Download and install";
+    public string RestartHint => Spanish ? "SnapMark se reiniciará al terminar la descarga." : "SnapMark will restart when the download finishes.";
     public string Downloading => Spanish ? "Descargando la actualización…" : "Downloading update…";
     public string Install => Spanish ? "Instalar y reiniciar" : "Install and restart";
-    public string InstallHint => Spanish ? "Descarga verificada. SnapMark se reiniciará para actualizarse." : "Download verified. SnapMark will restart to update.";
+    public string Installing => Spanish ? "Instalando…" : "Installing…";
+    public string InstallHint => Spanish ? "Verificando la descarga. SnapMark se reiniciará para actualizarse." : "Verifying the download. SnapMark will restart to update.";
     public string CloseWork => Spanish ? "Guarda tu trabajo y cierra las capturas, las imágenes fijadas y el editor de texto antes de instalar." : "Save your work and close captures, pinned images and the text editor before installing.";
     public string DownloadError => Spanish ? "No se pudo descargar o verificar la actualización. Vuelve a intentarlo." : "Couldn't download or verify the update. Please try again.";
     public string InstallError => Spanish ? "No se pudo iniciar la instalación. Vuelve a descargar la actualización." : "Couldn't start setup. Please download the update again.";

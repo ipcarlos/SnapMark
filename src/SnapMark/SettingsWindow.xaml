@@ -63,8 +63,7 @@
               </Border.Background>
               <StackPanel x:Name="UpdatesPanel">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" x:Name="CheckButton" Style="{StaticResource GhostButton}" Click="CheckUpdates_Click"
-                            Content="{Binding CheckUpdates, Source={x:Static lang:Languages.Tr}}" />
+                    <Button DockPanel.Dock="Right" x:Name="CheckButton" Style="{StaticResource GhostButton}" Click="CheckUpdates_Click" />
                     <Image Width="32" Height="32" Source="/Assets/snapmark.ico" Margin="0,0,10,0"/>
                 <TextBlock FontSize="16" Text="{Binding Updates, Source={x:Static lang:Languages.Tr}}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                 </DockPanel>

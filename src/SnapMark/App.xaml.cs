@@ -33,10 +33,10 @@ public partial class App : Application
     public static KeyboardHook? Hook { get; private set; }
     public static new App Current => (App)Application.Current;
 
-    /// <summary>"1.4.0" — from the assembly version (build.ps1 passes -p:Version).</summary>
-    public static string Version { get; } = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.4.0";
+    /// <summary>"1.4.1" — from the assembly version (build.ps1 passes -p:Version).</summary>
+    public static string Version { get; } = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.4.1";
 
-    /// <summary>Window title base: "SnapMark · v1.4.0".</summary>
+    /// <summary>Window title base: "SnapMark · v1.4.1".</summary>
     public static string AppTitle => $"SnapMark · v{Version}";
 
     protected override void OnStartup(StartupEventArgs e)
@@ -355,13 +355,14 @@ public partial class App : Application
         _historyWindow.Activate();
     }
 
-    public void ShowSettings()
+    public void ShowSettings(bool checkUpdates = true)
     {
         if (_settingsWindow == null)
         {
             _settingsWindow = new SettingsWindow();
             _settingsWindow.Closed += (_, _) => _settingsWindow = null;
             _settingsWindow.Show();
+            if (checkUpdates) CheckUpdatesOnOpen();
         }
         if (_settingsWindow.WindowState == WindowState.Minimized) _settingsWindow.WindowState = WindowState.Normal;
         _settingsWindow.Activate();

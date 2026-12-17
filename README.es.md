@@ -75,7 +75,7 @@ Pulsa **Ctrl + T** y pega un fragmento de código. SnapMark detecta el lenguaje 
 
 ## Actualizar SnapMark
 
-SnapMark busca actualizaciones a diario de forma predeterminada. Para comprobarlo manualmente, abre **Ajustes → Actualizaciones**. Puedes consultar el [historial de versiones en GitHub](https://github.com/ipcarlos/SnapMark/releases).
+SnapMark busca actualizaciones al iniciarse y cada 6 horas de forma predeterminada. Con esa opción activada, también lo comprueba al abrir **Ajustes**. Para buscarlas en cualquier momento, usa **Ajustes → Actualizaciones → Buscar actualizaciones**. Pulsa **Descargar e instalar**, o **Actualizar** en la barra superior de la pantalla de inicio, y SnapMark descargará la actualización, se cerrará, la instalará y volverá a abrirse. Si tienes trabajo abierto, esperará a que lo cierres y pulses **Instalar y reiniciar**. Puedes consultar el [historial de versiones en GitHub](https://github.com/ipcarlos/SnapMark/releases).
 
 ## Privacidad
 

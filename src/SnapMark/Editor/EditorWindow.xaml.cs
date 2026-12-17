@@ -103,6 +103,7 @@ public partial class EditorWindow : Window
             if (IsEmpty) _start.Refresh();
             else UpdateImageInfo();
             HintText.Text = IsEmpty ? EmptyHint : EditorHint;
+            RefreshUpdateOffer();
             if (_refining)
             {
                 HintText.Text = BrushLayer.Pick ? (_pickFocus ? Tr.ClickToSetFocusEsc : Tr.ObjectPreviewHint) : RefineHint;
@@ -148,6 +149,16 @@ public partial class EditorWindow : Window
     }
 
     // ───────────────────────────── Image / empty state ─────────────────────────────
+
+    /// <summary>Only on the home screen: with an image open the toolbar is full and the install would have to wait.</summary>
+    internal void RefreshUpdateOffer()
+    {
+        var offer = App.Current.Available;
+        UpdateButton.Visibility = offer != null && IsEmpty ? Visibility.Visible : Visibility.Collapsed;
+        UpdateButton.ToolTip = offer == null ? null : $"{Tr.DownloadInstall} · v{offer.Version}";
+    }
+
+    private void Update_Click(object sender, RoutedEventArgs e) => App.Current.InstallUpdate();
 
     public bool IsEmpty => Surface.Image == null;
 
@@ -206,6 +217,7 @@ public partial class EditorWindow : Window
             ZoomText.Text = "";
             _start.Refresh();
         }
+        RefreshUpdateOffer();
         UpdateHistoryButtons();
     }
 

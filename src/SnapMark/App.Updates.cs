@@ -34,13 +34,11 @@ public partial class App
         {
             _daily.Interval = TimeSpan.FromMinutes(15);
             if (!Settings.AutoCheckUpdates || Checking || _settingsWindow?.Transferring == true) return;
-            if (DateTimeOffset.UtcNow - _lastAttempt < TimeSpan.FromHours(1)) return;
-            var age = DateTimeOffset.UtcNow - (Settings.LastUpdateCheck ?? DateTimeOffset.MinValue);
-            bool restoreOffer = Available == null && Settings.LastAvailableVersion != Settings.SkippedVersion &&
-                System.Version.TryParse(Settings.LastAvailableVersion, out var saved) && saved > System.Version.Parse(Version);
-            if (restoreOffer || age < TimeSpan.Zero || age >= TimeSpan.FromDays(1)) _ = CheckUpdatesAsync(false);
+            // Once after starting, then every 6 hours. A failed check is retried sooner.
+            var wait = TimeSpan.FromHours(CheckFailed ? 1 : 6);
+            if ((DateTimeOffset.UtcNow - _lastAttempt).Duration() >= wait) _ = CheckUpdatesAsync(false);
         };
-        _daily.Interval = TimeSpan.FromSeconds(10);
+        _daily.Interval = TimeSpan.FromSeconds(3);
         _daily.Start();
         if (_tray != null) _tray.BalloonTipClicked += (_, _) => { if (Available != null) ShowUpdates(); };
     }
@@ -51,13 +49,38 @@ public partial class App
         _settingsWindow?.FocusUpdates();
     }
 
+    /// <summary>Opens Settings and starts the same download and install as its button.</summary>
+    internal async void InstallUpdate()
+    {
+        // No new check here: it would block the install that is about to start.
+        ShowSettings(checkUpdates: false);
+        _settingsWindow?.FocusUpdates();
+        while (Checking) await Task.Delay(100);
+        _settingsWindow?.StartUpdate();
+    }
+
+    private void RefreshOffer()
+    {
+        UpdateTrayText();
+        _settingsWindow?.RefreshUpdates();
+        foreach (var editor in Windows.OfType<EditorWindow>()) editor.RefreshUpdateOffer();
+    }
+
+    /// <summary>Opening Settings looks for updates, unless automatic checks are off or one has just finished.</summary>
+    private void CheckUpdatesOnOpen()
+    {
+        if (!Settings.AutoCheckUpdates) return;
+        // GitHub limits anonymous requests, so reopening the window does not ask again right away.
+        if (!CheckFailed && DateTimeOffset.UtcNow - _lastAttempt < TimeSpan.FromMinutes(1)) return;
+        _ = CheckUpdatesAsync(false);
+    }
+
     internal void SkipUpdate()
     {
         Settings.SkippedVersion = Available?.Version.ToString();
         Settings.Save();
         Available = null;
-        UpdateTrayText();
-        _settingsWindow?.RefreshUpdates();
+        RefreshOffer();
     }
 
     internal async Task CheckUpdatesAsync(bool manual)
@@ -80,7 +103,7 @@ public partial class App
             if (!_manual && (!Settings.AutoCheckUpdates || (next != null && next.Version.ToString() == Settings.SkippedVersion))) return;
             bool changed = Available?.Version != next?.Version;
             Available = next;
-            if (!_manual && next != null && changed)
+            if (!_manual && next != null && changed && _settingsWindow?.IsActive != true)
                 _tray?.ShowBalloonTip(7000, $"SnapMark {next.Version}", Tr.UpdateNotice, Forms.ToolTipIcon.Info);
         }
         catch (OperationCanceledException) when (_stopChecks.IsCancellationRequested) { }
@@ -88,11 +111,7 @@ public partial class App
         finally
         {
             Checking = _manual = false;
-            if (!_stopChecks.IsCancellationRequested)
-            {
-                UpdateTrayText();
-                _settingsWindow?.RefreshUpdates();
-            }
+            if (!_stopChecks.IsCancellationRequested) RefreshOffer();
         }
     }
 }

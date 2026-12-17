@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using SnapMark.Core;
+using SnapMark.UI;
 
 namespace SnapMark;
 
@@ -12,7 +13,7 @@ public partial class SettingsWindow
     internal bool Transferring => _transfer != null;
     private AppRelease? _offer;
     private string? _verifiedPath;
-    private enum UpdateState { Idle, Downloading, Ready, OpenWork, Failed, LaunchFailed }
+    private enum UpdateState { Idle, Downloading, Installing, OpenWork, Failed, LaunchFailed }
     private UpdateState _state;
 
     internal void FocusUpdates() => Dispatcher.InvokeAsync(() => UpdatesPanel.BringIntoView());
@@ -47,6 +48,7 @@ public partial class SettingsWindow
         }
         var last = App.Settings.LastUpdateCheck;
         CheckButton.IsEnabled = !app.Checking && _transfer == null;
+        CheckButton.Content = app.Checking ? new BusyLabel(Tr.Checking, CheckButton.Foreground) : Tr.CheckUpdates;
         UpdateStatus.Text = app.Checking ? Tr.Checking : app.CheckFailed ? Tr.CheckError :
             _offer != null ? $"{Tr.UpdateAvailable} · {_offer.Version}" :
             last == null ? Tr.NotChecked : LastCheckText(last.Value);
@@ -57,15 +59,17 @@ public partial class SettingsWindow
         if (_offer == null) return;
         SkipButton.Content = Tr.Skip;
         SkipButton.IsEnabled = !app.Checking && _transfer == null;
-        UpdateButton.IsEnabled = !app.Checking;
-        UpdateButton.Content = _transfer != null ? Tr.Cancel :
-            _verifiedPath != null ? Tr.Install : $"{Tr.Download} · {_offer.Size / 1e6:0.#} MB";
+        UpdateButton.IsEnabled = !app.Checking && _state != UpdateState.Installing;
+        UpdateButton.ToolTip = _transfer == null && _verifiedPath == null ? Tr.RestartHint : null;
+        UpdateButton.Content = _state == UpdateState.Installing ? new BusyLabel(Tr.Installing, UpdateButton.Foreground) :
+            _transfer != null ? Tr.Cancel :
+            _verifiedPath != null ? Tr.Install : $"{Tr.DownloadInstall} · {_offer.Size / 1e6:0.#} MB";
         DownloadProgress.Visibility = _state == UpdateState.Downloading ? Visibility.Visible : Visibility.Collapsed;
         DownloadMessage.Visibility = _state == UpdateState.Idle ? Visibility.Collapsed : Visibility.Visible;
         DownloadMessage.Text = _state switch
         {
             UpdateState.Downloading => $"{Tr.Downloading} {DownloadProgress.Value:0}%",
-            UpdateState.Ready => Tr.InstallHint,
+            UpdateState.Installing => Tr.InstallHint,
             UpdateState.OpenWork => Tr.CloseWork,
             UpdateState.Failed => Tr.DownloadError,
             UpdateState.LaunchFailed => Tr.InstallError,
@@ -83,13 +87,24 @@ public partial class SettingsWindow
 
     private void Skip_Click(object sender, RoutedEventArgs e) => App.Current.SkipUpdate();
 
+    private void ShowInstalling()
+    {
+        _state = UpdateState.Installing;
+        RefreshUpdates();
+    }
+
+    /// <summary>Same as pressing the install button, except that it never cancels a download in progress.</summary>
+    internal void StartUpdate()
+    {
+        if (_transfer == null) Update_Click(UpdateButton, new RoutedEventArgs());
+    }
+
     private async void Update_Click(object sender, RoutedEventArgs e)
     {
         if (_transfer != null) { _transfer.Cancel(); return; }
         if (_offer is not { } release || App.Current.Checking) return;
         using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(15));
         _transfer = cts;
-        bool installing = _verifiedPath != null;
         try
         {
             if (_verifiedPath == null)
@@ -100,16 +115,16 @@ public partial class SettingsWindow
                 FocusUpdates();
                 var progress = new Progress<long>(done =>
                 {
-                    if (_transfer != cts) return;
+                    if (_transfer != cts || _state != UpdateState.Downloading) return;
+                    if (done == release.Size) { ShowInstalling(); return; }
                     DownloadProgress.Value = 100.0 * done / release.Size;
                     DownloadMessage.Text = $"{Tr.Downloading} {DownloadProgress.Value:0}%";
                 });
                 _verifiedPath = await App.Current.Updates.DownloadAsync(release, progress, cts.Token);
-                _state = UpdateState.Ready;
-                return;
             }
 
-            // The second click explicitly confirms the restart. Keep the file locked until launch.
+            if (_state != UpdateState.Installing) ShowInstalling();
+            // Keep the file locked until launch. Open work stops here and leaves the install one click away.
             using var verified = await AppUpdates.VerifyAsync(_verifiedPath, release, cts.Token);
             cts.Token.ThrowIfCancellationRequested();
             if (App.Current.HasOpenWork) { _state = UpdateState.OpenWork; return; }
@@ -125,12 +140,12 @@ public partial class SettingsWindow
         }
         catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
-            _state = installing ? UpdateState.Ready : UpdateState.Idle;
+            _state = UpdateState.Idle;
         }
         catch (Exception)
         {
+            _state = _verifiedPath != null ? UpdateState.LaunchFailed : UpdateState.Failed;
             _verifiedPath = null;
-            _state = installing ? UpdateState.LaunchFailed : UpdateState.Failed;
         }
         finally
         {
