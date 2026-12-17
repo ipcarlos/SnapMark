@@ -60,13 +60,17 @@ public static class ImageTools
         return Normalize(BitmapDecoder.Create(fs, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0]);
     }
 
+    /// <summary>PNG data from the clipboard or a drop, decoded in memory.</summary>
+    public static BitmapSource LoadPng(System.IO.Stream png) =>
+        Normalize(BitmapDecoder.Create(png, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0]);
+
     /// <summary>Image on the clipboard: PNG data (keeps alpha), copied image files, or a plain bitmap.</summary>
     public static BitmapSource? FromClipboard()
     {
         try
         {
             if (Clipboard.ContainsData("PNG") && Clipboard.GetData("PNG") is System.IO.Stream png)
-                return Normalize(BitmapDecoder.Create(png, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0]);
+                return LoadPng(png);
             if (Clipboard.ContainsFileDropList())
                 foreach (var f in Clipboard.GetFileDropList())
                     if (f != null && IsImageFile(f)) return LoadFile(f);

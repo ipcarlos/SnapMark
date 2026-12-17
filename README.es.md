@@ -79,6 +79,6 @@ SnapMark busca actualizaciones a diario de forma predeterminada. Para comprobarl
 
 ## Privacidad
 
-La edición y el OCR se realizan en tu equipo. El historial conserva hasta 30 capturas locales por defecto. Puedes desactivarlo en Ajustes y borrar las anteriores desde Historial. Las comprobaciones de actualizaciones contactan con GitHub y los modelos opcionales se descargan de GitHub y Hugging Face.
+La edición y el OCR se realizan en tu equipo. El historial conserva hasta 30 capturas locales por defecto. Puedes desactivarlo en Ajustes y borrar las anteriores desde Historial. Las comprobaciones de actualizaciones contactan con GitHub y los modelos opcionales se descargan de GitHub y Hugging Face. Las herramientas de fondo usan ONNX Runtime, de Microsoft, y SnapMark desactiva su telemetría. Antes de hacerlo, puede quedar un evento de inicio en los diagnósticos de Windows.
 
 [Licencia de uso personal y pruebas](LICENSE) · [Atajos y detalles técnicos](README.md#keyboard-shortcuts)

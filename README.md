@@ -144,7 +144,7 @@ Choose **Download**, save your work and close open captures, pinned images and t
 
 ## Privacy and local storage
 
-Local editing requires no account or analytics. Optional uploads contact Imgur and its website providers after confirmation. Capturing, editing, text recognition and background processing happen locally. Update checks contact GitHub and include the app version. Optional background downloads contact GitHub and Hugging Face. These requests do not include your images or text.
+Local editing requires no account or analytics. Optional uploads contact Imgur and its website providers after confirmation. Capturing, editing, text recognition and background processing happen locally. Update checks contact GitHub and include the app version. Optional background downloads contact GitHub and Hugging Face. These requests do not include your images or text. The background tools use Microsoft's ONNX Runtime, whose telemetry SnapMark turns off. It may still log one startup event to Windows diagnostics before that happens.
 
 | Location | Contents |
 | --- | --- |

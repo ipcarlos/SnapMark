@@ -70,6 +70,9 @@ public partial class App : Application
 
         Settings = AppSettings.Load();
 
+        // Versions up to 1.4.0 left the last dropped image here.
+        try { System.IO.File.Delete(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "snapmark-drop.png")); } catch { }
+
         Hook = new KeyboardHook(Settings.Hotkey);
         Hook.Triggered += () => StartCapture(false);
         Hook.RepeatHotkey = Settings.RepeatHotkey;
@@ -315,17 +318,7 @@ public partial class App : Application
         try
         {
             if (data.GetData("PNG") is System.IO.Stream png)
-            {
-                var frame = System.Windows.Media.Imaging.BitmapDecoder.Create(png, System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames[0];
-                var tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "snapmark-drop.png");
-                using (var fs = System.IO.File.Create(tmp))
-                {
-                    var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
-                    enc.Frames.Add(frame);
-                    enc.Save(fs);
-                }
-                return OpenImageFile(tmp);
-            }
+                return OpenImportedImage(ImageTools.LoadPng(png)); // in memory: dropped images must not stay on disk
             if (data.GetData(DataFormats.Bitmap) is System.Windows.Media.Imaging.BitmapSource bmp)
             {
                 var opaque = new System.Windows.Media.Imaging.FormatConvertedBitmap(bmp, System.Windows.Media.PixelFormats.Bgr32, null, 0);

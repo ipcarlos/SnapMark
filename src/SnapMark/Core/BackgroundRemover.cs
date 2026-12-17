@@ -461,6 +461,8 @@ public static partial class BackgroundRemover
         _session?.Dispose();
         _session = null;
         if (!IsReady(model)) throw new FileNotFoundException("Background model not downloaded.");
+        // Official ONNX Runtime builds report usage events to Windows diagnostics unless told not to.
+        OrtEnv.Instance().DisableTelemetryEvents();
         using var opts = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
         _session = new InferenceSession(PathOf(model), opts);
         _sessionModel = model;
