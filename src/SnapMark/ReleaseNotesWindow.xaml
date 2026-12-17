@@ -1,0 +1,21 @@
+<Window x:Class="SnapMark.ReleaseNotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:SnapMark"
+        Title="{Binding WhatsNew, Source={x:Static lang:Languages.Tr}}"
+        Width="500" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="#202020" Foreground="#E8E8E8" FontFamily="{StaticResource UiFont}"
+        WindowStartupLocation="CenterOwner" UseLayoutRounding="True">
+    <DockPanel Margin="22,18">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,16">
+            <Image Width="32" Height="32" Source="/Assets/snapmark.ico" Margin="0,0,12,0"/>
+            <TextBlock x:Name="VersionTitle" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="19"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,16,0,0"
+                Style="{StaticResource PrimaryButton}" IsCancel="True"
+                Content="{Binding Close, Source={x:Static lang:Languages.Tr}}"/>
+        <ScrollViewer x:Name="NotesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="Notes" TextWrapping="Wrap" FontSize="13.5" LineHeight="21" Margin="0,0,10,0"/>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
