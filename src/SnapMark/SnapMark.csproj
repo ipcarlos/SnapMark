@@ -12,7 +12,7 @@
     <RootNamespace>SnapMark</RootNamespace>
     <ApplicationIcon>Assets\snapmark.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.4.1</Version>
+    <Version>1.4.2</Version>
     <Product>SnapMark</Product>
     <Description>Lightweight screenshot and annotation tool</Description>
     <Copyright>SnapMark</Copyright>

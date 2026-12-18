@@ -153,7 +153,8 @@ public partial class EditorWindow : Window
     /// <summary>Only on the home screen: with an image open the toolbar is full and the install would have to wait.</summary>
     internal void RefreshUpdateOffer()
     {
-        var offer = App.Current.Available;
+        var app = App.Current;
+        var offer = app.Checking || app.CheckFailed ? null : app.Available;
         UpdateButton.Visibility = offer != null && IsEmpty ? Visibility.Visible : Visibility.Collapsed;
         UpdateButton.ToolTip = offer == null ? null : $"{Tr.DownloadInstall} · v{offer.Version}";
     }
@@ -332,7 +333,8 @@ public partial class EditorWindow : Window
         for (int i = 0; i < ActionsPanel.Children.Count; i++)
         {
             var child = ActionsPanel.Children[i];
-            if (child == UndoButton || child == RedoButton) continue;
+            // Only RefreshUpdateOffer controls the update button.
+            if (child == UndoButton || child == RedoButton || child == UpdateButton) continue;
             child.Visibility = _refining ? Visibility.Collapsed : Visibility.Visible;
         }
         if (!IsEmpty && !_refining) HintText.Text = EditorHint;

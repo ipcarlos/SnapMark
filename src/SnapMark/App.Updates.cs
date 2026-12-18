@@ -90,7 +90,7 @@ public partial class App
         Checking = true;
         _lastAttempt = DateTimeOffset.UtcNow;
         CheckFailed = false;
-        _settingsWindow?.RefreshUpdates();
+        RefreshOffer();
         try
         {
             var next = await Updates.CheckAsync(System.Version.Parse(Version), _stopChecks.Token);

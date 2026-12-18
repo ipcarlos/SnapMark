@@ -33,10 +33,10 @@ public partial class App : Application
     public static KeyboardHook? Hook { get; private set; }
     public static new App Current => (App)Application.Current;
 
-    /// <summary>"1.4.1" — from the assembly version (build.ps1 passes -p:Version).</summary>
-    public static string Version { get; } = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.4.1";
+    /// <summary>"1.4.2" — from the assembly version (build.ps1 passes -p:Version).</summary>
+    public static string Version { get; } = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.4.2";
 
-    /// <summary>Window title base: "SnapMark · v1.4.1".</summary>
+    /// <summary>Window title base: "SnapMark · v1.4.2".</summary>
     public static string AppTitle => $"SnapMark · v{Version}";
 
     protected override void OnStartup(StartupEventArgs e)
